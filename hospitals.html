@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Hospital Directory — IndiaCare Connect</title>
+<meta name="description" content="Searchable directory of 14 hospitals in India by city and speciality, grouped by foreign-patient readiness tier (A–C). Book a consultation with IndiaCare Connect first — we then suggest the right hospital for your case. Information only, no partnership implied.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4f5; --surface:#ffffff; --surface2:#e8f1f1; --ink:#0b2531; --muted:#4f6d77;
+  --line:#d3e2e4; --teal:#0a6b6e; --teal2:#073a44; --navy:#062a38; --accent:#e8893a; --accent-ink:#9a4a12;
+  --gold:#c99a4a; --chip:#e9f2f2; --warn-bg:#fdf3e3; --warn-line:#e8c48a; --warn-ink:#6b3d0d;
+  --shadow:0 2px 6px rgba(6,42,56,.05),0 18px 40px -18px rgba(6,42,56,.22);
+  --shadow-lg:0 4px 10px rgba(6,42,56,.06),0 30px 55px -20px rgba(6,42,56,.32);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#06171e; --surface:#0c2630; --surface2:#12333f; --ink:#eef6f5; --muted:#a7c2c6;
+    --line:#1f4350; --teal:#35b3b8; --teal2:#a8dde0; --navy:#04141b; --accent:#f09a57; --accent-ink:#f5bd8f;
+    --gold:#d9b06a; --chip:#143843; --warn-bg:#2e2110; --warn-line:#8a6428; --warn-ink:#f3d3a3;
+    --shadow:0 2px 6px rgba(0,0,0,.25),0 18px 40px -18px rgba(0,0,0,.55);
+    --shadow-lg:0 4px 10px rgba(0,0,0,.3),0 30px 55px -20px rgba(0,0,0,.65);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+::selection{background:#0a6b6e;color:#fff}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- Hero ---------- */
+header.hero{position:relative;overflow:hidden;color:#fff;padding:30px 0 92px;
+  background:
+    radial-gradient(720px 420px at 88% -10%,rgba(53,179,184,.38),transparent 62%),
+    radial-gradient(560px 380px at -8% 108%,rgba(201,154,74,.20),transparent 60%),
+    linear-gradient(138deg,#041e2a 0%,#073a44 52%,#0a5c63 100%);}
+header.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(105deg,transparent 42%,#000 100%);mask-image:linear-gradient(105deg,transparent 42%,#000 100%);}
+header.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold) 22%,#35b3b8 58%,transparent);}
+header.hero .wrap{position:relative;z-index:1}
+.topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 40px}
+.topnav a{color:#dceeed;text-decoration:none;font-weight:600;font-size:.93rem;padding:9px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);min-height:44px;display:inline-flex;align-items:center;transition:background .2s,border-color .2s}
+.topnav a:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
+.topnav a[aria-current="page"]{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.55)}
+.topnav a.nav-book{background:linear-gradient(180deg,#f09a4e,#e07f2e);border-color:transparent;color:#2a1503;font-weight:800;margin-left:auto;box-shadow:0 10px 24px -10px rgba(232,137,58,.8)}
+.topnav a.nav-book:hover{background:linear-gradient(180deg,#f5a65e,#e8893a)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:#a9d8d5;margin:0}
+.brand-mark{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;font-weight:600;letter-spacing:0;color:#fff;
+  background:linear-gradient(145deg,#17a3a8,#0a6b6e);box-shadow:0 10px 22px -8px rgba(23,163,168,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.brand b{color:#ffb27a}
+h1{font-family:Newsreader,Georgia,serif;font-size:clamp(2.5rem,6vw,4.35rem);line-height:1.04;letter-spacing:-.01em;margin:.42em 0 .32em;font-weight:600;max-width:15ch;text-wrap:balance}
+h1 em{font-style:italic;color:#8fe0da}
+.lede{max-width:64ch;font-size:1.08rem;line-height:1.68;color:#d8ebe9;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:34px;border:1px solid rgba(255,255,255,.22);border-radius:18px;
+  background:rgba(255,255,255,.07);backdrop-filter:blur(8px);overflow:hidden;max-width:880px}
+.stat{flex:1 1 140px;padding:16px 20px;border-right:1px solid rgba(255,255,255,.14)}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font-family:Newsreader,Georgia,serif;font-size:1.9rem;font-weight:600;line-height:1.05;color:#fff}
+.stat span{font-size:.8rem;letter-spacing:.04em;color:#b9dcd9}
+.notice{margin-top:24px;background:rgba(253,243,227,.97);color:#5c3608;border:1px solid #e8c48a;border-radius:16px;
+  padding:16px 20px;font-size:.94rem;line-height:1.62;max-width:860px;box-shadow:0 18px 36px -20px rgba(0,0,0,.5)}
+.notice strong{color:#7a4305}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-actions a{min-height:52px;display:inline-flex;align-items:center;border-radius:13px;padding:13px 22px;font-weight:800;text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s}
+.hero-actions a:hover{transform:translateY(-2px)}
+.hero-book{background:linear-gradient(180deg,#f09a4e,#e07f2e);color:#2a1503;box-shadow:0 14px 28px -12px rgba(232,137,58,.85)}
+.mail-btn{background:var(--surface);color:var(--teal2)!important;border:1.5px solid var(--teal);word-break:break-all}
+.hero-actions .mail-btn{background:rgba(255,255,255,.08);color:#fff!important;border:1px solid rgba(255,255,255,.5)}
+
+/* ---------- Filter toolbar ---------- */
+.toolbar{position:sticky;top:14px;z-index:30;margin-top:-58px;padding:0 0 6px}
+.toolbar .wrap{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 22px 16px;box-shadow:var(--shadow-lg)}
+.toolbar-grid{display:grid;grid-template-columns:2.1fr 1fr 1.15fr 1.15fr auto;gap:12px;align-items:end}
+label{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+input,select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);padding:11px 14px;font:inherit;font-size:.98rem;transition:border-color .18s,box-shadow .18s}
+input:hover,select:hover{border-color:var(--teal)}
+input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 22%,transparent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.btn{min-height:50px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 18px;font-weight:700;transition:border-color .18s,background .18s,color .18s}
+.btn:hover{border-color:var(--teal)}
+.btn[aria-pressed="true"]{background:linear-gradient(145deg,#0a6b6e,#073a44);color:#fff;border-color:transparent}
+.btn.mail-btn{background:var(--surface);color:var(--teal2)!important;border-color:var(--teal)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);align-items:center}
+.quick span{font-size:.85rem;color:var(--muted);font-weight:700;margin-right:2px}
+.chip{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 15px;font-weight:600;font-size:.89rem;transition:border-color .18s,background .18s,color .18s}
+.chip:hover{border-color:var(--teal);color:var(--teal2)}
+.chip[aria-pressed="true"]{background:linear-gradient(145deg,#0a6b6e,#073a44);border-color:transparent;color:#fff}
+#clearBtn{color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+
+/* ---------- Results & cards ---------- */
+.resultline{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:36px 0 18px}
+.resultline h2{font-family:Newsreader,Georgia,serif;font-size:clamp(1.8rem,3.6vw,2.4rem);margin:0;font-weight:600;letter-spacing:-.01em}
+#count{color:var(--muted);font-weight:700;font-size:.9rem;margin:0;background:var(--chip);border-radius:999px;padding:7px 14px}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.shortlist-enquire{display:inline-flex;align-items:center;text-decoration:none;background:linear-gradient(180deg,#f09a4e,#e07f2e);border-color:transparent;color:#2a1503;box-shadow:0 12px 24px -14px rgba(232,137,58,.9)}
+.ranknote{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 26px;margin:0 0 24px;font-size:.94rem;box-shadow:var(--shadow)}
+.ranknote h3{margin:0 0 8px;font-family:Newsreader,Georgia,serif;font-size:1.45rem;font-weight:600}
+.ranknote p{margin:0;color:var(--muted)}
+.ranknote p strong{color:var(--ink)}
+.ranknote ul{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ranknote li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px 16px;line-height:1.58}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:8px}
+.card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 24px 24px;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0a6b6e,#17a3a8)}
+.card.tier-card-B::before{background:linear-gradient(90deg,#c99a4a,#e8893a)}
+.card.tier-card-C::before{background:linear-gradient(90deg,#7d97a1,#a9c2c6)}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.card-top{display:flex;gap:15px;align-items:flex-start}
+.mono{flex:0 0 56px;height:56px;border-radius:17px;color:#fff;display:grid;place-items:center;
+  font-family:Newsreader,Georgia,serif;font-weight:700;font-size:1.2rem;letter-spacing:.02em;
+  background:linear-gradient(150deg,#0d7a80,#062a38);box-shadow:0 12px 22px -12px rgba(6,42,56,.75),inset 0 1px 0 rgba(255,255,255,.3)}
+.tier-card-B .mono{background:linear-gradient(150deg,#b9822e,#6b3d0d)}
+.tier-card-C .mono{background:linear-gradient(150deg,#5d7d88,#2c454f)}
+.city{font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-ink)}
+.card h3{margin:3px 0 4px;font-size:1.18rem;line-height:1.28;letter-spacing:-.005em}
+.addr{color:var(--muted);font-size:.88rem;line-height:1.5;margin:0}
+.tier{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border-radius:999px;padding:6px 13px;
+  font-size:.78rem;font-weight:800;letter-spacing:.02em;margin:16px 0 0}
+.tier::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.85}
+.tier-A{background:linear-gradient(145deg,#0a6b6e,#073a44);color:#fff}
+.tier-B{background:#f6e3c2;color:#6b3d0d}
+.tier-C{background:var(--chip);color:var(--muted)}
+@media(prefers-color-scheme:dark){.tier-A{background:linear-gradient(145deg,#12838a,#0a4a52)}.tier-B{background:#4d3512;color:#f3d3a3}}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.badges li{background:color-mix(in srgb,var(--teal) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--teal) 32%,var(--line));
+  color:var(--teal2);border-radius:999px;padding:4px 11px;font-size:.77rem;font-weight:700}
+.badges li.unverified{background:transparent;border-style:dashed;border-color:var(--line);color:var(--muted);font-weight:600}
+.why{font-size:.9rem;line-height:1.6;color:var(--muted);margin:14px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 15px}
+.why strong{color:var(--ink)}
+.desc{font-size:.96rem;line-height:1.64;margin:14px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.tags li{background:var(--chip);border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:600;color:var(--ink)}
+.fac{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.6;color:var(--muted)}
+.fac strong{color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}
+.actions a,.actions button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:10px 15px;font-weight:700;text-decoration:none;font-size:.92rem;transition:transform .16s,box-shadow .16s,background .16s,border-color .16s}
+.actions a:hover,.actions button:hover{transform:translateY(-1px)}
+.primary{flex:1 1 100%;background:linear-gradient(145deg,#0d7a80,#073a44);color:#fff;border:1px solid transparent;box-shadow:0 14px 26px -16px rgba(7,58,68,.9)}
+.primary:hover{box-shadow:0 18px 30px -16px rgba(7,58,68,.95)}
+.ghost{flex:1 1 auto;background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.ghost:hover{border-color:var(--teal)}
+.ghost[aria-pressed="true"]{background:linear-gradient(180deg,#f09a4e,#e07f2e);border-color:transparent;color:#2a1503}
+.empty{display:none;background:var(--surface);border:1.5px dashed var(--line);border-radius:24px;padding:44px 24px;text-align:center;margin-bottom:20px}
+.empty h3{font-family:Newsreader,Georgia,serif;font-size:1.6rem;margin:.2em 0}
+.empty p{color:var(--muted)}
+
+/* ---------- Sections ---------- */
+section.block{margin:56px 0}
+section.block h2{font-family:Newsreader,Georgia,serif;font-size:clamp(1.9rem,4vw,2.6rem);font-weight:600;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--muted);max-width:72ch;margin:0 0 24px;font-size:1.02rem;line-height:1.68}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.step .n{width:42px;height:42px;border-radius:50%;background:linear-gradient(150deg,#0d7a80,#062a38);color:#fff;display:grid;place-items:center;
+  font-family:Newsreader,Georgia,serif;font-weight:700;font-size:1.15rem;margin-bottom:14px;box-shadow:0 10px 20px -10px rgba(6,42,56,.8)}
+.step h3{margin:0 0 7px;font-size:1.02rem}
+.step p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.62}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 12px;font-family:Newsreader,Georgia,serif;font-size:1.5rem;font-weight:600}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.panel ul li{padding-left:26px;position:relative;line-height:1.62;color:var(--muted)}
+.panel ul li::before{content:"+";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--teal) 14%,var(--surface));color:var(--teal);font-weight:800;font-size:.85rem;line-height:1}
+.panel ul li strong{color:var(--ink)}
+.checklist{background:linear-gradient(160deg,#073a44,#041e2a);color:#e6f2f0;border-radius:16px;padding:20px 22px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.66;white-space:pre-wrap;word-break:break-word;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.contact-panel{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:center;
+  background:radial-gradient(520px 300px at 95% -20%,rgba(53,179,184,.4),transparent 62%),linear-gradient(138deg,#041e2a,#073a44 58%,#0a5c63);
+  border:0;color:#fff;padding:36px}
+.contact-panel h2{margin-bottom:6px;color:#fff}
+.contact-panel p{margin:0;color:#cfe6e3;max-width:58ch;line-height:1.68}
+.contact-panel p strong{color:#fff}
+.contact-panel p a{color:#8fe0da}
+.contact-actions{display:flex;flex-wrap:wrap;gap:11px}
+.contact-actions a{min-height:52px;display:inline-flex;align-items:center;border-radius:13px;padding:13px 20px;font-weight:800;text-decoration:none;transition:transform .18s}
+.contact-actions a:hover{transform:translateY(-2px)}
+.contact-actions .mail-btn{background:rgba(255,255,255,.09);color:#fff!important;border:1px solid rgba(255,255,255,.5)}
+.disclaimer{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:22px;padding:26px 28px;line-height:1.68;font-size:.95rem}
+.disclaimer h2{font-size:1.45rem;font-family:Newsreader,Georgia,serif;font-weight:600;margin:0 0 10px}
+.disclaimer p{margin:0 0 12px}
+.disclaimer p:last-child{margin-bottom:0}
+.emergency{font-weight:800;color:var(--warn-ink)}
+footer{margin-top:60px;background:linear-gradient(160deg,#062a38,#04141b);color:#a9c8cc;padding:40px 0 48px;font-size:.92rem;line-height:1.68}
+footer strong{color:#fff}
+footer a{color:#8fe0da}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.14);list-style:none}
+.footer-links a{font-weight:700;text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+section.block,.resultline,.disclaimer,#contact{scroll-margin-top:210px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mobile-bar{display:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1020px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .toolbar-grid{grid-template-columns:1fr 1fr}
+  .toolbar-grid .searchbox{grid-column:1/-1}
+  .topnav a.nav-book{margin-left:0}
+  section.block,.resultline,.disclaimer,#contact{scroll-margin-top:260px}
+}
+@media(max-width:680px){
+  .wrap{padding:0 16px}
+  header.hero{padding:20px 0 84px}
+  .topnav{gap:6px;margin-bottom:28px}
+  .topnav a{font-size:.86rem;padding:8px 12px;min-height:42px}
+  .topnav a.nav-book{order:5;flex:1 1 100%;justify-content:center}
+  .brand{font-size:.68rem;letter-spacing:.11em}
+  h1{font-size:2.45rem}
+  .lede{font-size:1rem}
+  .stats{display:grid;grid-template-columns:1fr 1fr}
+  .stat{border-bottom:1px solid rgba(255,255,255,.14);padding:14px 16px}
+  .stat:nth-child(even){border-right:0}
+  .stat:last-child{grid-column:1/-1;border-bottom:0}
+  .hero-actions a{flex:1 1 100%;justify-content:center;text-align:center}
+  .toolbar{position:static;margin-top:-52px}
+  .toolbar .wrap{padding:16px}
+  .toolbar-grid{grid-template-columns:1fr}
+  .toolbar-grid .btn{width:100%}
+  .grid,.steps,.two,.ranknote ul{grid-template-columns:1fr}
+  .card{padding:22px 20px 20px}
+  .panel,.contact-panel{padding:24px 20px}
+  .contact-actions a{flex:1 1 100%;justify-content:center;text-align:center}
+  section.block{margin:44px 0}
+  section.block,.resultline,.disclaimer,#contact{scroll-margin-top:20px}
+  body{padding-bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mobile-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    box-shadow:0 -12px 30px -18px rgba(6,42,56,.45)}
+  .mobile-bar a{flex:1;min-height:52px;display:inline-flex;align-items:center;justify-content:center;text-align:center;
+    border-radius:13px;padding:10px 8px;font-weight:800;text-decoration:none;font-size:.95rem}
+  .mb-mail{background:var(--surface);color:var(--teal2);border:1.5px solid var(--teal)}
+  .mb-book{background:linear-gradient(180deg,#f09a4e,#e07f2e);color:#2a1503}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="topnav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="hospitals.html" aria-current="page">Hospitals</a>
+      <a class="nav-book" href="index.html#book">Book consultation — $50</a>
+    </nav>
+    <p class="brand"><span class="brand-mark" aria-hidden="true">+</span><span>IndiaCare <b>Connect</b> · Hospital Directory</span></p>
+    <h1>Find a hospital in India, <em>by city &amp; speciality</em></h1>
+    <p class="lede">Fourteen well-known hospitals across Delhi NCR, Mumbai, Bengaluru, Chennai, Kochi and Vellore — grouped by foreign-patient readiness tier, A to C (verified accreditation + dedicated international-patient services), not ranked against each other. Use this directory to explore your options — then book a consultation with IndiaCare Connect first. After your consultation, we suggest the hospital that fits your case and help coordinate your estimate, appointment and medical-visa letter.</p>
+    <div class="stats" aria-label="Directory summary">
+      <div class="stat"><strong>14</strong><span>hospitals listed</span></div>
+      <div class="stat"><strong>9</strong><span>cities</span></div>
+      <div class="stat"><strong>9</strong><span>speciality filters</span></div>
+      <div class="stat"><strong>3</strong><span>readiness tiers (A–C)</span></div><div class="stat"><strong>0</strong><span>forms collecting health data</span></div>
+    </div>
+    <p class="notice"><strong>How it works:</strong> listings are for information only — IndiaCare Connect has no partnership with, and is not endorsed by, any hospital below. Book a consultation with IndiaCare Connect first; only after that do we suggest the right hospital for your case and help coordinate your treatment estimate, appointment and medical-visa invitation letter. Confirm final details in writing before travelling or paying anyone.</p>
+    <div class="hero-actions">
+      <a class="hero-book" href="index.html#book">Book consultation — $50</a>
+      <a class="mail-btn" href="mailto:indiacareconnectin@gmail.com?subject=Consultation%20booking%20%E2%80%94%20IndiaCare%20Connect&body=Hello%20IndiaCare%20Connect%2C%0A%0AI%20would%20like%20to%20book%20a%20%2450%20consultation.%20After%20that%2C%20please%20suggest%20the%20right%20hospital%20for%20my%20case%20and%20help%20with%20the%20estimate%2C%20appointment%20and%20medical-visa%20letter.%0A%0ATreatment%20%2F%20speciality%3A%0APreferred%20city%3A%0ACountry%20of%20residence%3A%0APreferred%20travel%20dates%3A%0A%0AThank%20you.">Email us: indiacareconnectin@gmail.com</a>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="toolbar-grid">
+      <div class="searchbox">
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Hospital, city, treatment — e.g. liver transplant, Kochi…" autocomplete="off">
+      </div>
+      <div>
+        <label for="city">City</label>
+        <select id="city"><option value="">All cities</option></select>
+      </div>
+      <div>
+        <label for="spec">Speciality</label>
+        <select id="spec"><option value="">All specialities</option></select>
+      </div>
+      <div><label for="sort">Sort by</label><select id="sort"><option value="tier">Readiness tier (A–C)</option><option value="name">Name A–Z</option><option value="city">City A–Z</option></select></div>
+      <button class="btn" id="shortlistBtn" aria-pressed="false" type="button">★ Shortlist (<span id="shortCount">0</span>)</button>
+    </div>
+    <div class="quick" aria-label="Quick speciality filters">
+      <span>Popular:</span>
+      <button class="chip" type="button" data-spec="Cardiology">Heart care</button>
+      <button class="chip" type="button" data-spec="Cancer Care">Cancer care</button>
+      <button class="chip" type="button" data-spec="Organ Transplant">Transplants</button>
+      <button class="chip" type="button" data-spec="Orthopaedics">Joint replacement</button>
+      <button class="chip" type="button" data-spec="Neurosciences">Brain &amp; spine</button>
+      <button class="chip" type="button" data-tier="A">Tier A · Foreign-patient ready</button>
+      <button class="chip" type="button" data-tier="B">Tier B · Strong support</button>
+      <button class="chip" type="button" data-tier="C">Tier C · Specialist route</button>
+      <button class="chip" type="button" id="clearBtn">Clear all</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="resultline">
+    <h2 id="resultsHeading">All hospitals</h2>
+    <div class="result-actions">
+      <p id="count" role="status" aria-live="polite"></p>
+      <a class="btn shortlist-enquire" id="shortlistEnquire" href="index.html#book">Book consultation with shortlist</a>
+    </div>
+  </div>
+  <div class="ranknote"><h3>How the foreign-patient readiness tier works</h3>
+<p style="margin:0">Hospitals are <strong>grouped into tiers and ordered A to C</strong> — they are not ranked against each other. This is <strong>not a clinical quality ranking</strong> and not a recommendation. It only reflects how set up a hospital is for a patient travelling from abroad, based on what could be verified on official hospital pages on 27 December 2026:</p>
+<ul>
+<li><strong>Tier A — Foreign-patient ready:</strong> JCI accreditation verified for that campus <em>and</em> a dedicated international-patient department/services (coordinator/interpreters, medical-visa letter help, airport transfer and/or accommodation help).</li>
+<li><strong>Tier B — Strong international support:</strong> a dedicated international desk/services verified, with NABH accreditation verified or JCI not verified for that specific campus.</li>
+<li><strong>Tier C — Specialist / different route:</strong> renowned specialist care, but international-patient services are limited, different (e.g. public/teaching registration routes), or not verified — read the card note before planning travel.</li>
+<li>Badges show only what was verified. <strong>“Accreditation not verified”</strong> means it was not confirmed for that campus in this check — not that the hospital is unaccredited. No prices are shown: your estimate is prepared by the hospital after it reviews your case, and IndiaCare Connect coordinates it with you after your consultation.</li>
+</ul></div>
+<div class="grid" id="grid"></div>
+  <div class="empty" id="empty">
+    <h3>No hospital matches that combination</h3>
+    <p>Try a different city or speciality, or clear the search.</p>
+    <button class="btn" type="button" id="emptyClear">Clear filters</button>
+  </div>
+
+  <section class="block" aria-labelledby="how">
+    <h2 id="how">Book first — then we suggest your hospital</h2>
+    <p class="sub">You don't need to chase hospitals yourself — and you don't need to pick one from this page. Book a consultation with IndiaCare Connect first; after we understand your case, we suggest the hospital that fits, then help coordinate the specialist opinion, cost estimate, appointment and medical-visa invitation letter. This page does not collect medical records or personal health information.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Shortlist 2–3 hospitals</h3><p>Use the ★ button on cards to keep a shortlist on this page, then compare specialities and city.</p></div>
+      <div class="step"><div class="n">2</div><h3>Book your consultation</h3><p>Book the $50 consultation and tell us your treatment, preferred city and travel dates. Hospital suggestions come after this step — not before.</p></div>
+      <div class="step"><div class="n">3</div><h3>We suggest &amp; connect</h3><p>After your consultation, we suggest the right hospital for your case, connect you with it, and help coordinate the specialist opinion, itemised estimate, appointment and expected stay.</p></div>
+      <div class="step"><div class="n">4</div><h3>Visa letter &amp; travel</h3><p>We help coordinate the hospital's medical-visa invitation letter; you then apply through the official Indian visa portal / mission. Pay only against written confirmation — beware fake payment requests.</p></div>
+    </div>
+  </section>
+
+  <section class="block two" aria-labelledby="checklist-h">
+    <div class="panel">
+      <h3 id="checklist-h">Copy-paste consultation checklist</h3>
+      <p style="color:var(--muted);margin-top:0">Copy this, then bring it to your consultation, or email it to <a href="mailto:indiacareconnectin@gmail.com?subject=Consultation%20booking%20%E2%80%94%20IndiaCare%20Connect&body=Hello%20IndiaCare%20Connect%2C%0A%0AI%20would%20like%20to%20book%20a%20%2450%20consultation.%20After%20that%2C%20please%20suggest%20the%20right%20hospital%20for%20my%20case%20and%20help%20with%20the%20estimate%2C%20appointment%20and%20medical-visa%20letter.%0A%0ATreatment%20%2F%20speciality%3A%0APreferred%20city%3A%0ACountry%20of%20residence%3A%0APreferred%20travel%20dates%3A%0A%0AThank%20you.">indiacareconnectin@gmail.com</a>, or bring it to your $50 consultation booking. Nothing you type here is collected, because there is nothing to type into. Please list your reports only; do not attach medical records before your consultation.</p>
+      <div class="checklist" id="checklistText">Subject: Consultation booking — [treatment / speciality]
+
+Hello IndiaCare Connect team,
+
+I would like to book a consultation. After that, please suggest a hospital for my treatment in India.
+
+1. Patient age / country of residence:
+2. Diagnosis or condition (in brief):
+3. Treatment being considered:
+4. Preferred city (hospital to be suggested after consultation):
+5. Reports available (list only — do not attach medical records yet):
+6. Preferred dates of travel:
+7. Attendant travelling? (yes/no):
+8. I need help with: specialist opinion, itemised cost estimate, appointment, medical-visa invitation letter, airport transfer and interpreter availability.
+
+Thank you.</div>
+      <p style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn" type="button" id="copyBtn">Copy checklist</button> <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="index.html#book">Book consultation — $50</a> <a class="btn mail-btn" style="display:inline-flex;align-items:center;text-decoration:none" href="mailto:indiacareconnectin@gmail.com?subject=Consultation%20booking%20%E2%80%94%20IndiaCare%20Connect&body=Hello%20IndiaCare%20Connect%2C%0A%0AI%20would%20like%20to%20book%20a%20%2450%20consultation.%20After%20that%2C%20please%20suggest%20the%20right%20hospital%20for%20my%20case%20and%20help%20with%20the%20estimate%2C%20appointment%20and%20medical-visa%20letter.%0A%0ATreatment%20%2F%20speciality%3A%0APreferred%20city%3A%0ACountry%20of%20residence%3A%0APreferred%20travel%20dates%3A%0A%0AThank%20you.">Send via Email</a> <span id="copyMsg" role="status" aria-live="polite"></span></p>
+    </div>
+    <div class="panel">
+      <h3>Good to know</h3>
+      <ul>
+        <li><strong>Tata Memorial (Mumbai)</strong> and <strong>CMC Vellore</strong> are not typical private medical-tourism hospitals — registration and appointment routes differ, so raise it in your consultation and we will explain the right route.</li>
+        <li><strong>Narayana Institute of Cardiac Sciences</strong> is a specialist heart hospital; the wider Narayana Health City campus covers other specialities.</li>
+        <li>Delhi NCR gives you six options on this list (Gurugram ×2, New Delhi ×2, Ghaziabad, Faridabad) — useful for comparing estimates in one trip.</li>
+        <li>Accreditations, bed counts and services change. After your consultation, IndiaCare Connect confirms the current details for your case in writing.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="block panel contact-panel" id="contact" aria-labelledby="contact-h">
+    <div>
+      <h2 id="contact-h">Contact IndiaCare Connect</h2>
+      <p>Questions about booking your consultation? Email us at <a href="mailto:indiacareconnectin@gmail.com?subject=Consultation%20booking%20%E2%80%94%20IndiaCare%20Connect&body=Hello%20IndiaCare%20Connect%2C%0A%0AI%20would%20like%20to%20book%20a%20%2450%20consultation.%20After%20that%2C%20please%20suggest%20the%20right%20hospital%20for%20my%20case%20and%20help%20with%20the%20estimate%2C%20appointment%20and%20medical-visa%20letter.%0A%0ATreatment%20%2F%20speciality%3A%0APreferred%20city%3A%0ACountry%20of%20residence%3A%0APreferred%20travel%20dates%3A%0A%0AThank%20you."><strong>indiacareconnectin@gmail.com</strong></a> — or book a $50 consultation first, and we will then suggest the right hospital for your case and connect you with it.</p>
+    </div>
+    <div class="contact-actions">
+      <a class="mail-btn" href="mailto:indiacareconnectin@gmail.com?subject=Consultation%20booking%20%E2%80%94%20IndiaCare%20Connect&body=Hello%20IndiaCare%20Connect%2C%0A%0AI%20would%20like%20to%20book%20a%20%2450%20consultation.%20After%20that%2C%20please%20suggest%20the%20right%20hospital%20for%20my%20case%20and%20help%20with%20the%20estimate%2C%20appointment%20and%20medical-visa%20letter.%0A%0ATreatment%20%2F%20speciality%3A%0APreferred%20city%3A%0ACountry%20of%20residence%3A%0APreferred%20travel%20dates%3A%0A%0AThank%20you.">Email indiacareconnectin@gmail.com</a>
+      <a class="hero-book" href="index.html#book">Book consultation — $50</a>
+    </div>
+  </section>
+
+<section class="disclaimer" aria-labelledby="disc">
+    <h2 id="disc">Disclaimer</h2>
+    <p>This directory is an independent information listing by IndiaCare Connect. It does not imply any partnership, affiliation, referral arrangement or endorsement by Medanta, Apollo Hospitals, Max Healthcare, Fortis Healthcare, SIMS Hospital, Narayana Health, Aster Hospitals, Artemis Hospitals, Tata Memorial Centre, Christian Medical College Vellore, Manipal Hospitals, Kokilaben Dhirubhai Ambani Hospital, Gleneagles Hospitals, BLK-Max Super Speciality Hospital / Max Healthcare, or any other organisation named. Readiness tiers are an editorial summary of verified accreditation and international-patient services only — they are not a clinical ranking, rating, or recommendation. Hospital names belong to their owners. Details were checked against official or reputable public sources on 27 December 2026 and may change without notice — final treatment, estimate and appointment details are confirmed in writing after your consultation, when IndiaCare Connect suggests and connects you with a hospital. Nothing here is medical advice, a diagnosis, or a recommendation of any hospital or treatment for any individual. Do not send medical records or personal health information through this page; it has no form and collects none.</p>
+    <p class="emergency">In an emergency in India, call 112 (or 108 for an ambulance) — do not wait for an email reply.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>IndiaCare Connect — Hospital Directory.</strong> Hospital details checked 27 December 2026 against official or reputable public sources. To get a hospital suggested for your case, book a consultation with IndiaCare Connect first — or email us at <a href="mailto:indiacareconnectin@gmail.com?subject=Consultation%20booking%20%E2%80%94%20IndiaCare%20Connect&body=Hello%20IndiaCare%20Connect%2C%0A%0AI%20would%20like%20to%20book%20a%20%2450%20consultation.%20After%20that%2C%20please%20suggest%20the%20right%20hospital%20for%20my%20case%20and%20help%20with%20the%20estimate%2C%20appointment%20and%20medical-visa%20letter.%0A%0ATreatment%20%2F%20speciality%3A%0APreferred%20city%3A%0ACountry%20of%20residence%3A%0APreferred%20travel%20dates%3A%0A%0AThank%20you.">indiacareconnectin@gmail.com</a> — hospital suggestions follow your consultation.</p>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="hospitals.html">Hospitals</a></li>
+      <li><a href="index.html#book">Book consultation — $50</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="mailto:indiacareconnectin@gmail.com?subject=Consultation%20booking%20%E2%80%94%20IndiaCare%20Connect&body=Hello%20IndiaCare%20Connect%2C%0A%0AI%20would%20like%20to%20book%20a%20%2450%20consultation.%20After%20that%2C%20please%20suggest%20the%20right%20hospital%20for%20my%20case%20and%20help%20with%20the%20estimate%2C%20appointment%20and%20medical-visa%20letter.%0A%0ATreatment%20%2F%20speciality%3A%0APreferred%20city%3A%0ACountry%20of%20residence%3A%0APreferred%20travel%20dates%3A%0A%0AThank%20you.">indiacareconnectin@gmail.com</a></li>
+      <li><a href="index.html#privacy">Privacy</a></li>
+      <li><a href="index.html#terms">Terms</a></li>
+      <li><a href="index.html#refund">Refund</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="Quick contact">
+  <a class="mb-mail" href="mailto:indiacareconnectin@gmail.com?subject=IndiaCare%20Connect%20%E2%80%94%20consultation%20question">Email us</a>
+  <a class="mb-book" href="index.html#book">Book consultation — $50</a>
+</div>
+
+<script>
+var HOSPITALS=[
+{name:"Medanta – The Medicity",tier:"A",badges:["JCI", "NABH", "Dedicated international team", "Interpreters", "Visa help", "Airport pick-up/drop"],why:"Tier A: JCI/NABH-accredited (per Medanta) with dedicated international services with interpreters, visa help and airport transfers listed by the hospital.",city:"Gurugram",area:"Sector 38, Gurugram, Haryana 122001",mono:"Me",
+ specs:["Cardiology","Cancer Care","Neurosciences","Orthopaedics","Organ Transplant","Gastroenterology"],
+ desc:"Large multi-super-speciality campus in Delhi NCR, known for heart care, cancer care and organ transplants, with a dedicated international patient services team.",
+ fac:"30+ super specialities; international lounge, interpreters (incl. Russian, Arabic, Bengali, Burmese, Persian), visa help and airport pick-up/drop listed by the hospital.",},
+{name:"Indraprastha Apollo Hospitals",tier:"A",badges:["JCI (India's first)", "International Patient Services", "Interpreters", "Visa & travel help"],why:"Tier A: JCI-accredited campus with a dedicated International Patient Services team.",city:"New Delhi",area:"Sarita Vihar / NH-19, Jasola Vihar, New Delhi",mono:"Ap",
+ specs:["Cardiology","Cancer Care","Neurosciences","Orthopaedics","Organ Transplant","Gastroenterology","Kidney & Urology"],
+ desc:"Apollo's Delhi flagship and India's first JCI-accredited hospital, with centres of excellence across cardiac sciences, oncology, neurosciences and transplants.",
+ fac:"700+ beds; International Patient Services with visa, travel, accommodation and language-interpretation assistance.",},
+{name:"Max Super Speciality Hospital, Vaishali",tier:"B",badges:["International patient services", "Interpreters", "Visa help", "Accreditation not verified for this campus"],why:"Tier B: international services verified; campus-specific JCI/NABH status was not verified in this check (do not assume Max Saket's status applies here).",city:"Ghaziabad",area:"W-3, Sector 1, Vaishali, Ghaziabad, Uttar Pradesh 201012",mono:"Mx",
+ specs:["Cardiology","Cancer Care","Neurosciences","Orthopaedics","Organ Transplant","Kidney & Urology","Gastroenterology"],
+ desc:"Max Healthcare hospital on Delhi's eastern edge, with institutes for cancer care, cardiac sciences, neurosciences and renal sciences.",
+ fac:"37+ clinical specialities and 18 operation theatres listed by Max; kidney and liver transplant programmes; international patient services with interpreters and visa help.",},
+{name:"Fortis Escorts Hospital",tier:"C",badges:["International desk not verified", "Accreditation not verified for this campus"],why:"Tier C: multi-speciality care, but a dedicated international-patient desk for this campus was not verified \u2014 IndiaCare Connect will confirm visa/estimate support for your case in your consultation, before you plan travel.",city:"Faridabad",area:"Neelam Bata Road, NIT, Faridabad, Haryana 121001",mono:"Fo",
+ specs:["Cardiology","Neurosciences","Orthopaedics","Cancer Care","Gastroenterology","Kidney & Urology","Women's Health & IVF"],
+ desc:"210-bed multi-speciality hospital in south Delhi NCR, part of Fortis Healthcare, covering cardiac sciences, neurosciences, orthopaedics and more.",
+ fac:"24/7 on-call support across major specialities; advanced imaging (CT, MRI) and robotic surgery listed by Fortis. Book a consultation and we will check international-patient support for your case.",},
+{name:"SIMS Hospital",tier:"B",badges:["24/7 International Patients Desk", "Translators", "Visa help", "Cost estimates", "Accreditation not verified"],why:"Tier B: 24/7 international desk with translators, visa help and cost estimates verified; accreditation not verified in this check.",city:"Chennai",area:"No. 1, Jawaharlal Nehru Salai, Vadapalani, Chennai 600026",mono:"SI",
+ specs:["Cardiology","Neurosciences","Orthopaedics","Cancer Care","Organ Transplant","Gastroenterology","Women's Health & IVF"],
+ desc:"SRM Group multi-super-speciality hospital in central Chennai, next to Vadapalani Metro, with institutes for cardiac, neuro, orthopaedic, oncology and transplant care.",
+ fac:"Sub-specialised ICUs (medical, neuro, paediatric, neonatal, cardiothoracic, burns); 24/7 International Patients Desk with visa help, cost estimates and translators.",},
+{name:"Narayana Institute of Cardiac Sciences",tier:"A",badges:["JCI", "NABH", "Specialist heart hospital"],why:"Tier A (specialist): JCI- and NABH-accredited, but scope is heart care \u2014 best suited when the treatment itself is cardiac.",city:"Bengaluru",area:"258/A, Bommasandra Industrial Area, Hosur Road, Bengaluru 560099",mono:"Na",
+ specs:["Cardiology","Paediatrics","Organ Transplant"],
+ desc:"Narayana Health's flagship specialist heart hospital at NH Health City — adult and paediatric cardiology, cardiac surgery and heart transplantation.",
+ fac:"JCI- and NABH-accredited; 19 cardiac operation theatres (incl. robotic) and 8 cath labs listed by the hospital; heart-failure, rhythm and structural-heart programmes.",},
+{name:"Aster Medcity",tier:"A",badges:["JCI", "NABH", "24-hour international helpline", "Translators", "Visa/FRRO help"],why:"Tier A: JCI/NABH with a 24-hour international helpline, translators and visa/FRRO help.",city:"Kochi",area:"Kuttisahib Road, Cheranelloor, Kochi, Kerala 682027",mono:"As",
+ specs:["Cardiology","Neurosciences","Cancer Care","Orthopaedics","Organ Transplant","Gastroenterology","Kidney & Urology","Paediatrics"],
+ desc:"800-bed quaternary-care hospital on a 40-acre waterfront campus in Kochi, with centres of excellence from neurosciences to multi-organ transplant.",
+ fac:"JCI- and NABH-accredited; 24-hour international helpline, in-house translators, visa/FRRO help and an international insurance desk.",},
+{name:"Artemis Hospital",tier:"A",badges:["JCI", "International coordinator", "Interpreters", "Visa-letter guidance", "Airport pick-up"],why:"Tier A: JCI-accredited with a single-point international coordinator, interpreters and airport pick-up.",city:"Gurugram",area:"Sector 51, Gurugram, Haryana 122001",mono:"Ar",
+ specs:["Cardiology","Cancer Care","Neurosciences","Orthopaedics","Organ Transplant","Gastroenterology"],
+ desc:"750+ bed super-speciality hospital in Gurugram, the first JCI-accredited hospital in the city, with 14 centres of excellence.",
+ fac:"40+ specialities; international patient coordinator as single point of contact, interpreters, visa-letter guidance and airport pick-up listed by the hospital.",},
+{name:"Tata Memorial Hospital",tier:"C",badges:["Dedicated cancer centre", "Not a typical private international route"],why:"Tier C: India's best-known cancer centre, but registration differs from private hospitals \u2014 raise it in your consultation and we will explain the route.",city:"Mumbai",area:"Dr E. Borges Road, Parel, Mumbai 400012",mono:"TM",
+ specs:["Cancer Care","Paediatrics"],
+ desc:"India's best-known dedicated cancer centre (Tata Memorial Centre, under the Department of Atomic Energy) — comprehensive oncology, not a general hospital.",
+ fac:"Surgical, medical and radiation oncology, haemato-oncology, paediatric oncology, pathology and palliative care. Registration/appointment process differs from private hospitals — raise it in your consultation and we will explain the route.",},
+{name:"Christian Medical College (CMC)",tier:"C",badges:["International Relations Office", "Medical-visa invitation letters", "Teaching-hospital route"],why:"Tier C: visa invitation letters via its International Relations Office, but appointments follow CMC's own teaching-hospital route.",city:"Vellore",area:"Ida Scudder Road, Vellore, Tamil Nadu 632004",mono:"CM",
+ specs:["Cardiology","Cancer Care","Neurosciences","Orthopaedics","Gastroenterology","Kidney & Urology","Paediatrics","Organ Transplant"],
+ desc:"Historic multi-speciality teaching hospital founded in 1900, drawing patients from across India and abroad for affordable specialist care.",
+ fac:"3,686 beds across Vellore, Ranipet and Chittoor campuses; Its International Relations Office issues medical-visa invitation letters; appointments follow CMC's own process, which IndiaCare Connect will walk you through.",},
+{name:"Manipal Hospital, Old Airport Road",tier:"B",badges:["NABH", "Manipal Hospitals Global", "Interpreters", "Visa assistance", "Airport transfers"],why:"Tier B: NABH-accredited with a dedicated global/international service; JCI not verified for this campus.",city:"Bengaluru",area:"98, HAL Old Airport Road, Kodihalli, Bengaluru 560017",mono:"Ma",
+ specs:["Cardiology","Cancer Care","Neurosciences","Orthopaedics","Organ Transplant","Gastroenterology","Kidney & Urology","Paediatrics"],
+ desc:"Flagship of Manipal Hospitals in Bengaluru, a large multi-speciality referral centre for cardiac, oncology, neuroscience, orthopaedic and transplant care.",
+ fac:"NABH-accredited; Manipal Hospitals Global handles international patients — online consultation, second opinion, visa assistance, airport transfers and interpreters.",},
+{name:"Kokilaben Dhirubhai Ambani Hospital",tier:"A",badges:["JCI", "NABH", "International lounge & coordinator", "Interpreters", "Airport transfers"],why:"Tier A: JCI/NABH with international lounge, coordinator, interpreters and airport transfers.",city:"Mumbai",area:"Rao Saheb Achutrao Patwardhan Marg, Four Bungalows, Andheri (W), Mumbai 400053",mono:"Ko",
+ specs:["Cardiology","Cancer Care","Neurosciences","Orthopaedics","Organ Transplant","Gastroenterology","Paediatrics"],
+ desc:"750-bed tertiary/quaternary hospital in Andheri West, close to Mumbai international airport, with 15 centres of excellence and a full-time specialist system.",
+ fac:"JCI- and NABH-accredited; international patient lounge, dedicated coordinator, interpreters and free airport transfers. Never pay against an unverified payment request — confirm in writing first.",},
+{name:"Gleneagles Global Health City",tier:"B",badges:["NABH (per Fortis network page)","International patient services","Visa & travel support","Airport pickup","Accommodation help"],why:"Tier B: dedicated international services (pre-arrival review, visa support, airport pickup, accommodation help) verified on Gleneagles' official pages, with NABH listed on its Fortis network page; JCI not verified for this campus.",city:"Chennai",area:"439, Cheran Nagar, Perumbakkam – Sholinganallur, Chennai 600100, Tamil Nadu",mono:"Gl",
+ specs:["Cardiology","Cancer Care","Neurosciences","Orthopaedics","Organ Transplant","Gastroenterology","Kidney & Urology"],
+ desc:"Tertiary/quaternary multi-speciality hospital in Perumbakkam, Chennai (a Fortis Network Hospital, part of IHH Healthcare), known in particular for multi-organ transplantation.",
+ fac:"International patient team lists pre-arrival medical review/teleconsultation, medical-visa documentation and travel planning, airport pickup, local transport and accommodation assistance. After your consultation, IndiaCare Connect coordinates the estimate process with you before travel.",},
+{name:"BLK-Max Super Speciality Hospital",tier:"A",badges:["JCI (per Max Healthcare)","NABH (per Max Healthcare)","International patient services","Travel assistance"],why:"Tier A: Max Healthcare's official hospital page lists BLK-Max as JCI-accredited with NABH/ISO-accredited services and facilities tailored for international patients; IndiaCare Connect confirms visa-letter, interpreter and estimate details for your case.",city:"New Delhi",area:"Pusa Road, Radha Soami Satsang, Rajendra Place, New Delhi 110005",mono:"BL",
+ specs:["Cancer Care","Cardiology","Neurosciences","Orthopaedics","Organ Transplant","Gastroenterology","Kidney & Urology"],
+ desc:"Large super-speciality tertiary hospital in central New Delhi (Max Healthcare), with well-known programmes in oncology and bone-marrow transplant, cardiac and neuro sciences, and liver/renal care.",
+ fac:"650 beds, 162 critical-care beds and 22 modular operation theatres listed by Max Healthcare; special facilities/services for international patients and travel-arrangement assistance listed on its official page.",}
+];
+
+var shortlist={};
+var grid=document.getElementById('grid'),q=document.getElementById('q'),citySel=document.getElementById('city'),
+specSel=document.getElementById('spec'),count=document.getElementById('count'),empty=document.getElementById('empty'),
+heading=document.getElementById('resultsHeading'),shortBtn=document.getElementById('shortlistBtn'),
+shortCount=document.getElementById('shortCount'),onlyShort=false,tierFilter='',sortSel=document.getElementById('sort');
+
+function uniq(key){var s={},out=[];HOSPITALS.forEach(function(h){(key==='city'?[h.city]:h.specs).forEach(function(v){if(!s[v]){s[v]=1;out.push(v);}});});return out.sort();}
+uniq('city').forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;citySel.appendChild(o);});
+uniq('spec').forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;specSel.appendChild(o);});
+
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+function render(){
+  var term=q.value.trim().toLowerCase(),city=citySel.value,spec=specSel.value;
+  var list=HOSPITALS.filter(function(h){
+    if(tierFilter&&h.tier!==tierFilter)return false;
+    if(onlyShort&&!shortlist[h.name])return false;
+    if(city&&h.city!==city)return false;
+    if(spec&&h.specs.indexOf(spec)===-1)return false;
+    if(term){
+      var hay=(h.name+' '+h.city+' '+h.area+' tier '+h.tier+' '+h.badges.join(' ')+' '+h.specs.join(' ')+' '+h.desc+' '+h.fac).toLowerCase();
+      if(term.split(/\s+/).some(function(w){return hay.indexOf(w)===-1;}))return false;
+    }
+    return true;
+  });
+  heading.textContent=onlyShort?'Your shortlist':(tierFilter?'Tier '+tierFilter+' hospitals':(city||spec||term?'Matching hospitals':'All hospitals, grouped by readiness tier'));
+  var tierRank={A:0,B:1,C:2};
+  list.sort(function(a,b){
+    if(sortSel.value==='name')return a.name.localeCompare(b.name);
+    if(sortSel.value==='city')return a.city.localeCompare(b.city)||a.name.localeCompare(b.name);
+    return tierRank[a.tier]-tierRank[b.tier]||a.name.localeCompare(b.name);
+  });
+  count.textContent=list.length+' of '+HOSPITALS.length+' hospitals shown';
+  empty.style.display=list.length?'none':'block';
+  grid.innerHTML=list.map(function(h){
+    var starred=!!shortlist[h.name];
+    return '<article class="card tier-card-'+h.tier+'">'
+      +'<div class="card-top"><div class="mono" aria-hidden="true">'+esc(h.mono)+'</div><div>'
+      +'<div class="city">'+esc(h.city)+'</div><h3>'+esc(h.name)+'</h3><p class="addr">'+esc(h.area)+'</p></div></div>'
+      +'<span class="tier tier-'+h.tier+'">Tier '+h.tier+' · '+(h.tier==='A'?'Foreign-patient ready':h.tier==='B'?'Strong international support':'Specialist / different route')+'</span>'
+      +'<ul class="badges">'+h.badges.map(function(b){return '<li'+(/not verified/i.test(b)?' class="unverified"':'')+'>'+esc(b)+'</li>';}).join('')+'</ul>'
+      +'<p class="why"><strong>Why this tier:</strong> '+esc(h.why)+'</p>'
+      +'<p class="desc">'+esc(h.desc)+'</p>'
+      +'<ul class="tags">'+h.specs.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul>'
+      +'<p class="fac"><strong>Facilities &amp; support:</strong> '+esc(h.fac)+'</p>'
+      +'<div class="actions">'
+      +'<a class="primary" href="index.html#book?hospital='+encodeURIComponent(h.name+', '+h.city)+'">Book consultation — $50</a>'
+      +'<button class="ghost" type="button" data-star="'+esc(h.name)+'" aria-pressed="'+starred+'" aria-label="Shortlist '+esc(h.name)+'">'+(starred?'★ Shortlisted':'☆ Shortlist')+'</button>'
+      +'</div></article>';
+  }).join('');
+  shortCount.textContent=Object.keys(shortlist).length;
+  var se=document.getElementById('shortlistEnquire'),names=Object.keys(shortlist);
+  if(names.length){se.href='index.html#book?shortlist='+encodeURIComponent(names.join(', '));se.textContent='Book consultation with shortlist ('+names.length+')';}
+  else{se.href='index.html#book';se.textContent='Book consultation with shortlist';}
+  document.querySelectorAll('.chip[data-spec]').forEach(function(c){
+    c.setAttribute('aria-pressed',c.getAttribute('data-spec')===spec?'true':'false');
+  });
+  document.querySelectorAll('.chip[data-tier]').forEach(function(c){
+    c.setAttribute('aria-pressed',c.getAttribute('data-tier')===tierFilter?'true':'false');
+  });
+}
+grid.addEventListener('click',function(e){
+  var b=e.target.closest('[data-star]');if(!b)return;
+  var n=b.getAttribute('data-star');
+  if(shortlist[n])delete shortlist[n];else shortlist[n]=1;
+  render();
+});
+[q,citySel,specSel,sortSel].forEach(function(el){el.addEventListener('input',render);el.addEventListener('change',render);});
+document.querySelectorAll('.chip[data-spec]').forEach(function(c){
+  c.addEventListener('click',function(){
+    specSel.value=(specSel.value===c.getAttribute('data-spec'))?'':c.getAttribute('data-spec');
+    render();
+  });
+});
+document.querySelectorAll('.chip[data-tier]').forEach(function(c){
+  c.addEventListener('click',function(){tierFilter=(tierFilter===c.getAttribute('data-tier'))?'':c.getAttribute('data-tier');render();});
+});
+function clearAll(){q.value='';citySel.value='';specSel.value='';tierFilter='';sortSel.value='tier';onlyShort=false;shortBtn.setAttribute('aria-pressed','false');render();}
+document.getElementById('clearBtn').addEventListener('click',clearAll);
+document.getElementById('emptyClear').addEventListener('click',clearAll);
+shortBtn.addEventListener('click',function(){
+  onlyShort=!onlyShort;shortBtn.setAttribute('aria-pressed',onlyShort?'true':'false');render();
+  document.getElementById('resultsHeading').scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var t=document.getElementById('checklistText').textContent,msg=document.getElementById('copyMsg');
+  function done(){msg.textContent='Copied — bring it to your consultation, email it to indiacareconnectin@gmail.com, or add it to your consultation booking.';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){msg.textContent='Copy failed — select the text above manually.';});}
+  else{msg.textContent='Select the text above and copy it manually.';}
+});
+render();
+</script>
+</body>
+</html>
